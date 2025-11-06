@@ -1,0 +1,130 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Real-time Chat System API",
+    "version": "1.0.0",
+    "description": "WebSocket API for real-time chat system with message history and presence indicators"
+  },
+  "servers": [
+    {
+      "url": "ws://localhost:8080/chat",
+      "description": "Development server"
+    },
+    {
+      "url": "wss://api.example.com/chat",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/chat": {
+      "description": "WebSocket endpoint for real-time chat",
+      "get": {
+        "summary": "WebSocket connection for chat",
+        "description": "Establishes WebSocket connection for real-time messaging",
+        "responses": {
+          "101": {
+            "description": "Switching Protocols to WebSocket"
+          },
+          "400": {
+            "description": "Bad Request - Invalid WebSocket upgrade"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sender_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["message_id", "conversation_id", "sender_id", "content", "created_at"]
+      },
+      "PresenceStatus": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["online", "offline", "away"]
+          },
+          "last_updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["user_id", "status", "last_updated_at"]
+      },
+      "WebSocketMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Message type identifier"
+          },
+          "payload": {
+            "type": "object",
+            "description": "Message payload (varies by type)"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["type", "payload", "timestamp"]
+      }
+    },
+    "messages": {
+      "SendMessage": {
+        "type": "send_message",
+        "payload": {
+          "conversation_id": "string (uuid)",
+          "content": "string (non-empty)",
+          "recipient_id": "string (uuid)"
+        }
+      },
+      "GetMessageHistory": {
+        "type": "get_message_history",
+        "payload": {
+          "conversation_id": "string (uuid)",
+          "limit": "integer (default: 50)",
+          "offset": "integer (default: 0)"
+        }
+      },
+      "GetPresence": {
+        "type": "get_presence",
+        "payload": {
+          "user_id": "string (uuid)"
+        }
+      },
+      "UpdateActivity": {
+        "type": "update_activity",
+        "payload": {}
+      }
+    }
+  }
+}
+

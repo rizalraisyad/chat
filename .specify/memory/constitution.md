@@ -1,50 +1,66 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report:
+  Version change: 2.0.0 → 2.1.0
+  Modified principles: None
+  Added sections: Core Principles (II. Test-Driven Development)
+  Removed sections: None
+  Templates requiring updates:
+    ✅ tasks-template.md - Updated to reflect mandatory TDD requirement (tests no longer optional)
+    ✅ plan-template.md - Constitution Check section already references constitution generically
+    ✅ spec-template.md - No direct constitution references to update
+    ✅ checklist-template.md - No direct constitution references to update
+  Follow-up TODOs: None
+-->
+# Specify Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every feature in Specify MUST begin its existence as a standalone library.
+No feature shall be implemented directly within application code without
+first being abstracted into a reusable library component.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: This principle ensures that all functionality is designed
+for reusability, testability, and clear separation of concerns from the
+outset. By mandating library abstraction before implementation, we prevent
+technical debt from tightly-coupled application code and enable independent
+testing, versioning, and composition of features.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Test-Driven Development
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All implementation MUST follow strict Test-Driven Development. No
+implementation code shall be written before:
+1. Unit tests are written
+2. Tests are validated and approved by the user
+3. Tests are confirmed to FAIL (Red phase)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Test-Driven Development ensures that code is written to
+meet explicit requirements, reduces defects through early validation, and
+provides a safety net for future refactoring. By mandating tests-first
+approach, we prevent implementation drift from requirements and ensure
+all code has corresponding test coverage from the start.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The Specify Constitution defines the non-negotiable principles that govern
+all development work within this project. These principles MUST be followed
+for all features and implementations.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Procedure**: Constitution amendments require:
+1. Documentation of the proposed change and rationale
+2. Update to this file with version increment following semantic versioning
+3. Validation that all dependent templates and documentation remain consistent
+4. Update of the Sync Impact Report in this file's header comment
+
+**Versioning Policy**: 
+- **MAJOR**: Backward incompatible governance/principle removals or redefinitions
+- **MINOR**: New principle/section added or materially expanded guidance
+- **PATCH**: Clarifications, wording, typo fixes, non-semantic refinements
+
+**Compliance Review**: All implementation plans and feature specifications
+MUST include a Constitution Check section that verifies compliance with all
+applicable principles. Any violations MUST be documented with justification
+in the Complexity Tracking section of the implementation plan.
+
+**Version**: 2.1.0 | **Ratified**: 2025-11-04 | **Last Amended**: 2025-11-05

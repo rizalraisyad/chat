@@ -1,0 +1,30 @@
+# phone-number-validator Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-11-06
+
+## Active Technologies
+
+- TypeScript (Node.js 18+) + WebSocket (ws library), PostgreSQL (pg library), Redis (ioredis library), Express.js (for HTTP/WebSocket server) (001-chat-system)
+
+## Project Structure
+
+```text
+backend/
+frontend/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript (Node.js 18+): Follow standard conventions
+
+## Recent Changes
+
+- 001-chat-system: Added TypeScript (Node.js 18+) + WebSocket (ws library), PostgreSQL (pg library), Redis (ioredis library), Express.js (for HTTP/WebSocket server)
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->
